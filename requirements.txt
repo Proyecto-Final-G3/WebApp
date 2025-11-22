@@ -1,0 +1,7 @@
+Flask==2.3.2
+psycopg2-binary==2.9.6
+requests==2.31.0
+gunicorn==20.1.0
+fpdf2==2.7.8
+
+
