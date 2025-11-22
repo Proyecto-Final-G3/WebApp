@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Editar Categoría</title>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<nav class="bg-white shadow px-6 py-3 flex justify-between items-center">
+    <h2 class="text-xl font-bold text-gray-700">Editar Categoría</h2>
+    <a href="/categories" class="text-blue-600 hover:underline">Volver</a>
+</nav>
+
+<div class="max-w-lg mx-auto mt-6 bg-white shadow rounded-xl p-6">
+
+    <form action="/update_category" method="POST" class="space-y-4">
+
+        <input type="hidden" name="id" value="{{ cat[0] }}">
+
+        <div>
+            <label class="block text-sm text-gray-600">Nuevo nombre de categoría</label>
+            <input type="text" name="name" value="{{ cat[1] }}" required
+                   class="w-full border rounded-lg px-3 py-2">
+        </div>
+
+        <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+            Guardar Cambios
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

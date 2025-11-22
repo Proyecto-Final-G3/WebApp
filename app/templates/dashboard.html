@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-4xl mx-auto py-10">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-4">
+        Hola, {{ user }}
+    </h1>
+
+    <!-- Menú -->
+    <nav class="flex flex-wrap gap-4 mb-8">
+        <a href="/logout" class="text-blue-600 hover:underline">Cerrar sesión</a>
+        <a href="/categories" class="text-blue-600 hover:underline">Categorías</a>
+        <a href="/budgets" class="text-blue-600 hover:underline">Presupuestos</a>
+        <a href="/transactions" class="text-blue-600 hover:underline">Transacciones</a>
+        <a href="/export" class="text-blue-600 hover:underline">Exportar PDF</a>
+        <a href="/reset" class="text-red-600 font-semibold hover:underline">Reset</a>
+    </nav>
+
+    <!-- Resumen -->
+    <div class="bg-white shadow rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Resumen financiero</h2>
+
+        <p class="text-lg">
+            <span class="font-semibold text-green-600">Ingresos:</span> {{ summary.income_total }} <br>
+            <span class="font-semibold text-red-600">Gastos:</span> {{ summary.expense_total }} <br>
+            <span class="font-semibold text-gray-800">Saldo:</span>
+            {{ summary.income_total - summary.expense_total }}
+        </p>
+    </div>
+
+    <!-- Gráfico -->
+    <div class="bg-white shadow rounded-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Gastos por categoría</h2>
+        <canvas id="catChart" height="200"></canvas>
+    </div>
+
+    <!-- Transacciones recientes -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <h3 class="text-xl font-semibold mb-4">Transacciones recientes</h3>
+        <ul class="space-y-2">
+            {% for t in transactions %}
+            <li class="p-3 bg-gray-50 rounded border border-gray-200">
+                <span class="font-semibold">{{ t.date }}</span> —
+                {{ t.type }} — {{ t.category }} —
+                <span class="font-semibold">{{ t.amount }}</span> —
+                {{ t.description }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<script>
+const byCategory = {{ summary.by_category | tojson }};
+const labels = byCategory.map(b => b.category);
+const data = byCategory.map(b => b.total);
+
+const ctx = document.getElementById('catChart').getContext('2d');
+new Chart(ctx, {
+    type: 'pie',
+    data: { labels: labels, datasets: [{ data: data }] }
+});
+</script>
+
+</body>
+</html>

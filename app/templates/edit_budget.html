@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Editar Presupuesto</title>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<nav class="bg-white shadow px-6 py-3 flex justify-between items-center">
+    <h2 class="text-xl font-bold text-gray-700">Editar Presupuesto</h2>
+    <a href="/budgets" class="text-blue-600 hover:underline">Volver</a>
+</nav>
+
+<div class="max-w-lg mx-auto mt-6 bg-white shadow rounded-xl p-6">
+
+    <form action="/update_budget" method="POST" class="space-y-4">
+
+        <input type="hidden" name="id" value="{{ budget[0] }}">
+
+        <div>
+            <label class="block text-sm text-gray-600">Categoría</label>
+            <select name="category" class="w-full border rounded-lg px-3 py-2">
+                {% for c in categories %}
+                <option value="{{ c[0] }}" {% if c[0] == budget[1] %}selected{% endif %}>
+                    {{ c[1] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-sm text-gray-600">Monto</label>
+            <input type="number" step="0.01" name="amount"
+                   value="{{ budget[2] }}" class="w-full border rounded-lg px-3 py-2">
+        </div>
+
+        <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+            Guardar Cambios
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
